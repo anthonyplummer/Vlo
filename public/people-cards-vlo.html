@@ -1,0 +1,510 @@
+<!-- height: 820 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People Cards · VLO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100%;background:#07070b;color:#f4f5f9;font-family:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.b{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42}
+.b1{width:520px;height:520px;left:-140px;top:-180px;background:#FF1B79;animation:float1 14s ease-in-out infinite alternate}
+.b2{width:560px;height:560px;right:-160px;top:160px;background:#00C7AB;animation:float2 18s ease-in-out infinite alternate}
+.b3{width:460px;height:460px;left:34%;bottom:-240px;background:#553982;opacity:.55}
+@keyframes float1{to{transform:translate(120px,80px) scale(1.1)}}
+@keyframes float2{to{transform:translate(-100px,-60px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.b{animation:none}}
+.shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:30px 22px 46px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#FF1B79,#553982 55%,#2969B0);box-shadow:0 8px 24px rgba(255,27,121,.35)}
+h1{font-family:'Sora',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.1}
+.sub{margin:4px 0 0;color:#9aa3b8;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:0 12px;border-radius:12px;height:42px;flex:1 1 220px;max-width:320px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:#63D3E9;box-shadow:0 0 0 3px rgba(99,211,233,.18)}
+.search svg{width:17px;height:17px;stroke:#9aa3b8;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f4f5f9;font:inherit;font-size:14px}
+.search input::placeholder{color:#7c859c}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:12px;height:42px;padding:0 16px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;color:#f4f5f9;background:transparent}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid #63D3E9;outline-offset:2px}
+.btn.solid{background:linear-gradient(135deg,#FF1B79,#553982);box-shadow:0 8px 20px rgba(255,27,121,.28)}
+.btn.solid:hover{box-shadow:0 10px 26px rgba(255,27,121,.4)}
+.btn.ghost{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.btn.danger{color:#ff7a92;border-color:rgba(255,122,146,.3);background:rgba(255,122,146,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease,border-color .25s,box-shadow .25s;will-change:transform}
+.card:hover{border-color:rgba(255,255,255,.22);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.10),transparent 60%);background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--primary) 26%,transparent),transparent 60%)}
+.hero{position:relative;height:150px;overflow:hidden;background:linear-gradient(135deg,#2a2a3d,#12121b);background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 58%,#0b0b12),#12121b)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,0) 20%,rgba(7,7,11,.82) 100%)}
+.edit{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,16,.55);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.edit:hover{background:#FF1B79;transform:rotate(-8deg) scale(1.06)}
+.edit svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.avatar-wrap{position:relative;z-index:2;margin:-38px 0 0 18px;width:78px;height:78px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--cta),var(--primary));box-shadow:0 10px 24px rgba(0,0,0,.45);flex:none}
+.avatar{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#12121b;font-family:'Sora',sans-serif;font-weight:700;font-size:24px;color:#fff}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.initials{display:none}
+.avatar.fallback .initials{display:block}
+.avatar.fallback img{display:none}
+.body{position:relative;z-index:1;padding:12px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.name{font-family:'Sora',sans-serif;font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em}
+.role{margin:-6px 0 0;color:#fff;color:color-mix(in srgb,var(--cta) 50%,#fff);font-size:13px;font-weight:600}
+.contacts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.contact{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#e7e9f2;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;transition:background .2s,border-color .2s;overflow-wrap:anywhere}
+.contact:hover{background:rgba(255,255,255,.09);background:color-mix(in srgb,var(--primary) 18%,rgba(255,255,255,.04));border-color:rgba(255,255,255,.14);border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.contact:focus-visible{outline:2px solid #63D3E9;outline-offset:2px}
+.ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--primary) 28%,transparent);color:#cfe9ff;color:color-mix(in srgb,var(--primary) 40%,#fff)}
+.ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact .val{flex:1;min-width:0}
+.copyhint{font-size:11px;color:#7c859c;opacity:0;transition:opacity .2s;flex:none}
+.contact:hover .copyhint,.contact:focus-visible .copyhint{opacity:1}
+.contact.copied .copyhint{opacity:1;color:#63D3E9}
+.empty{text-align:center;color:#9aa3b8;padding:40px 0;margin:0}
+.footnote{text-align:center;color:#7c859c;font-size:12.5px;margin:28px 0 0}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(4,4,8,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.overlay[hidden]{display:none}
+.editor{width:min(520px,100%);max-height:100%;overflow-y:auto;background:#111119;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px}
+.ed-head{display:flex;align-items:center;justify-content:space-between}
+.ed-head h2{font-family:'Sora',sans-serif;font-size:19px;margin:0}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f4f5f9;font-size:20px;line-height:1;cursor:pointer}
+.editor label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#b9c0d3}
+.editor .opt{font-weight:400;color:#7c859c}
+.editor input{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#f4f5f9;padding:0 12px;font:inherit;font-size:14px;outline:none;width:100%}
+.editor input:focus{border-color:#63D3E9;box-shadow:0 0 0 3px rgba(99,211,233,.16)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:12.5px;font-weight:600;color:#b9c0d3;margin-bottom:6px;padding:0}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0;transition:transform .15s}
+.swatch:hover{transform:scale(1.12)}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+details summary{cursor:pointer;font-size:13px;color:#b9c0d3;font-weight:600;margin-bottom:10px}
+details label{margin-top:10px}
+.ed-actions{display:flex;gap:10px;align-items:center;margin-top:4px}
+.ed-actions .btn{height:40px}
+.spacer{flex:1}
+.err{color:#ff8a9c;font-size:13px;margin:0}
+.toast{position:fixed;left:50%;bottom:18px;z-index:80;transform:translate(-50%,8px);background:#181826;border:1px solid rgba(255,255,255,.18);color:#f4f5f9;font-size:13px;padding:9px 14px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  .shell{padding:20px 14px 36px}
+  .top{margin-bottom:18px}
+  .tools{width:100%}
+  .search{max-width:none}
+  .grid{gap:16px}
+  .two{grid-template-columns:1fr}
+  .footnote{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span></div>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">V</span>
+      <div>
+        <h1>People Cards</h1>
+        <p class="sub">Vlocity Interview Supplement · rebuilt for the modern web</p>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search name, email, phone" autocomplete="off" aria-label="Search cards">
+      </label>
+      <button id="resetBtn" class="btn ghost" type="button" hidden>Reset</button>
+      <button id="addBtn" class="btn solid" type="button">+ New card</button>
+    </div>
+  </header>
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+  <p class="footnote">Click a contact line to copy it · use the pencil to edit a card · edits stay in this browser.</p>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <form id="editor" class="editor" role="dialog" aria-modal="true" aria-labelledby="edTitle" novalidate>
+    <div class="ed-head">
+      <h2 id="edTitle">Edit card</h2>
+      <button type="button" class="x" id="edClose" aria-label="Close editor">×</button>
+    </div>
+    <label>Name<input id="f-name" type="text" maxlength="60"></label>
+    <label>Role / team <span class="opt">optional</span><input id="f-role" type="text" maxlength="60"></label>
+    <div class="two">
+      <label>Phone<input id="f-phone" type="tel" maxlength="30"></label>
+      <label>Mobile<input id="f-mobile" type="tel" maxlength="30"></label>
+    </div>
+    <label>Email<input id="f-email" type="email" maxlength="80"></label>
+    <fieldset>
+      <legend>Card colour</legend>
+      <div id="primarySwatches" class="swatches"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Accent colour</legend>
+      <div id="ctaSwatches" class="swatches"></div>
+    </fieldset>
+    <details>
+      <summary>Images</summary>
+      <label>Hero image URL<input id="f-hero" type="url" placeholder="https://..."></label>
+      <label>Avatar image URL<input id="f-avatar" type="url" placeholder="https://..."></label>
+    </details>
+    <p id="formErr" class="err" hidden>Please add at least a name.</p>
+    <div class="ed-actions">
+      <button type="button" id="delBtn" class="btn danger">Delete</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+      <button type="submit" class="btn solid">Save card</button>
+    </div>
+  </form>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var IMG = 'https://raw.githubusercontent.com/plummera/Vlo/master/js/assets/img/';
+  var PALETTE = [
+    ['aqua', 'Aqua', '#00C7AB'],
+    ['pink', 'Pink', '#FF1B79'],
+    ['blue', 'Blue', '#2969B0'],
+    ['purple', 'Purple', '#553982'],
+    ['light-blue', 'Light blue', '#63D3E9'],
+    ['brown', 'Brown', '#4D2E1A']
+  ];
+  var COLOR = {};
+  PALETTE.forEach(function (p) { COLOR[p[0]] = p[2]; });
+
+  var DEFAULTS = [
+    { id: 'c1', name: 'Anthony Plummer', role: '', avatar: IMG + 'anthony-avatar.jpg', hero: IMG + 'anthony-background.jpg', primaryColor: 'aqua', ctaColor: 'pink', contactItem: { phone: '(609) 977-6955', mobile: '(609) 977-6955', email: 'anthony@psda.com' } },
+    { id: 'c2', name: 'Christopher Plummer', role: '', avatar: IMG + 'Chris+Aiden-avatar.jpg', hero: IMG + 'Chris+Aiden-background.jpg', primaryColor: 'blue', ctaColor: 'aqua', contactItem: { phone: '(613) 555-1212', mobile: '(613) 222-8989', email: 'chris@rockstar.com' } },
+    { id: 'c3', name: 'Victoria Plummer', role: '', avatar: IMG + 'victoria-avatar.jpg', hero: IMG + 'victoria-background.jpg', primaryColor: 'pink', ctaColor: 'purple', contactItem: { phone: '(613) 555-1212', mobile: '(613) 222-8989', email: 'victoria@hra.org' } }
+  ];
+
+  var KEY = 'vlo-people-cards-v2';
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      return Array.isArray(d) ? d : null;
+    } catch (e) { return null; }
+  }
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
+  }
+
+  var saved = load();
+  var state = saved ? saved : clone(DEFAULTS);
+  var query = '';
+  var editingId = null;
+  var draftPrimary = 'aqua';
+  var draftCta = 'pink';
+
+  var grid = document.getElementById('grid');
+  var emptyEl = document.getElementById('empty');
+  var qInput = document.getElementById('q');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var ICON = {
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>',
+    mobile: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      if (m === '"') return '&quot;';
+      return '&#39;';
+    });
+  }
+
+  function initials(name) {
+    var parts = String(name || '?').trim().split(/\s+/);
+    var a = parts[0] ? parts[0].charAt(0) : '?';
+    var b = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+    return (a + b).toUpperCase();
+  }
+
+  function contactRows(c) {
+    var ci = c.contactItem || {};
+    var rows = [];
+    if (ci.phone) rows.push(['Phone', 'phone', ci.phone]);
+    if (ci.mobile) rows.push(['Mobile', 'mobile', ci.mobile]);
+    if (ci.email) rows.push(['Email', 'mail', ci.email]);
+    return rows;
+  }
+
+  function cardHTML(c) {
+    var primary = COLOR[c.primaryColor] || '#00C7AB';
+    var cta = COLOR[c.ctaColor] || '#FF1B79';
+    var name = esc(c.name || 'Unnamed');
+    var ini = esc(initials(c.name)) || '?';
+    var hero = c.hero ? '<img src="' + esc(c.hero) + '" alt="" loading="lazy">' : '';
+    var avatar = c.avatar ? '<img src="' + esc(c.avatar) + '" alt="">' : '';
+    var rows = contactRows(c).map(function (r) {
+      return '<li><button type="button" class="contact" data-kind="' + r[0] + '" data-copy="' + esc(r[2]) + '">' +
+        '<span class="ic">' + ICON[r[1]] + '</span><span class="val">' + esc(r[2]) + '</span><span class="copyhint">Copy</span></button></li>';
+    }).join('');
+    return '<article class="card" data-id="' + esc(c.id) + '" style="--primary:' + primary + ';--cta:' + cta + '">' +
+      '<div class="hero">' + hero + '<button type="button" class="edit" data-edit="' + esc(c.id) + '" aria-label="Edit ' + name + '">' + ICON.pencil + '</button></div>' +
+      '<div class="avatar-wrap"><span class="avatar' + (c.avatar ? '' : ' fallback') + '">' + avatar + '<span class="initials">' + ini + '</span></span></div>' +
+      '<div class="body">' +
+        '<h2 class="name">' + name + '</h2>' +
+        (c.role ? '<p class="role">' + esc(c.role) + '</p>' : '') +
+        (rows ? '<ul class="contacts">' + rows + '</ul>' : '<p class="role">No contact details yet.</p>') +
+      '</div></article>';
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tilt(card) {
+    if (reduceMotion) return;
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = card.getBoundingClientRect();
+      var rx = (((e.clientY - r.top) / r.height) - 0.5) * -5;
+      var ry = (((e.clientX - r.left) / r.width) - 0.5) * 5;
+      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  }
+
+  function render() {
+    var q = query.trim().toLowerCase();
+    var list = state.filter(function (c) {
+      if (!q) return true;
+      var ci = c.contactItem || {};
+      return [c.name, c.role, ci.phone, ci.mobile, ci.email].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    grid.innerHTML = list.map(cardHTML).join('');
+    emptyEl.hidden = list.length !== 0;
+    emptyEl.textContent = state.length === 0 ? 'No cards yet — hit "+ New card" to make one.' : 'No cards match that search.';
+    Array.prototype.forEach.call(grid.querySelectorAll('.avatar img'), function (img) {
+      function fail() { img.parentElement.classList.add('fallback'); }
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('.hero img'), function (img) {
+      function fail() { img.style.display = 'none'; }
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('.card'), tilt);
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.parentNode.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+  function copyContact(btn) {
+    var text = btn.getAttribute('data-copy');
+    var kind = btn.getAttribute('data-kind');
+    copyText(text).then(function (ok) {
+      if (ok) {
+        var hint = btn.querySelector('.copyhint');
+        btn.classList.add('copied');
+        if (hint) hint.textContent = 'Copied';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          if (hint) hint.textContent = 'Copy';
+        }, 1400);
+        toast(kind + ' copied');
+      } else {
+        toast('Copy blocked here — ' + text);
+      }
+    });
+  }
+
+  grid.addEventListener('click', function (e) {
+    var editBtn = e.target.closest('[data-edit]');
+    if (editBtn) { openEditor(editBtn.getAttribute('data-edit')); return; }
+    var row = e.target.closest('.contact');
+    if (row) copyContact(row);
+  });
+
+  qInput.addEventListener('input', function () { query = qInput.value; render(); });
+
+  /* ---------- editor ---------- */
+  var overlay = document.getElementById('overlay');
+  var form = document.getElementById('editor');
+  var edTitle = document.getElementById('edTitle');
+  var fName = document.getElementById('f-name');
+  var fRole = document.getElementById('f-role');
+  var fPhone = document.getElementById('f-phone');
+  var fMobile = document.getElementById('f-mobile');
+  var fEmail = document.getElementById('f-email');
+  var fHero = document.getElementById('f-hero');
+  var fAvatar = document.getElementById('f-avatar');
+  var swPrimary = document.getElementById('primarySwatches');
+  var swCta = document.getElementById('ctaSwatches');
+  var errEl = document.getElementById('formErr');
+  var delBtn = document.getElementById('delBtn');
+  var lastFocus = null;
+
+  function makeSwatch(p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.background = p[2];
+    b.setAttribute('data-color', p[0]);
+    b.setAttribute('aria-label', p[1]);
+    b.setAttribute('title', p[1]);
+    b.setAttribute('aria-pressed', 'false');
+    return b;
+  }
+  PALETTE.forEach(function (p) { swPrimary.appendChild(makeSwatch(p)); swCta.appendChild(makeSwatch(p)); });
+
+  function setSwatch(container, color) {
+    Array.prototype.forEach.call(container.children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-color') === color ? 'true' : 'false');
+    });
+  }
+  swPrimary.addEventListener('click', function (e) {
+    var b = e.target.closest('.swatch');
+    if (!b) return;
+    draftPrimary = b.getAttribute('data-color');
+    setSwatch(swPrimary, draftPrimary);
+  });
+  swCta.addEventListener('click', function (e) {
+    var b = e.target.closest('.swatch');
+    if (!b) return;
+    draftCta = b.getAttribute('data-color');
+    setSwatch(swCta, draftCta);
+  });
+
+  function openEditor(id) {
+    var c = null;
+    for (var i = 0; i < state.length; i++) if (state[i].id === id) c = state[i];
+    var isNew = !c;
+    editingId = isNew ? 'c' + Date.now().toString(36) : c.id;
+    if (isNew) c = { name: '', role: '', avatar: '', hero: '', primaryColor: 'aqua', ctaColor: 'pink', contactItem: {} };
+    var ci = c.contactItem || {};
+    edTitle.textContent = isNew ? 'New card' : 'Edit card';
+    delBtn.hidden = isNew;
+    fName.value = c.name || '';
+    fRole.value = c.role || '';
+    fPhone.value = ci.phone || '';
+    fMobile.value = ci.mobile || '';
+    fEmail.value = ci.email || '';
+    fHero.value = c.hero || '';
+    fAvatar.value = c.avatar || '';
+    draftPrimary = COLOR[c.primaryColor] ? c.primaryColor : 'aqua';
+    draftCta = COLOR[c.ctaColor] ? c.ctaColor : 'pink';
+    setSwatch(swPrimary, draftPrimary);
+    setSwatch(swCta, draftCta);
+    errEl.hidden = true;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    setTimeout(function () { fName.focus(); }, 30);
+  }
+
+  function closeEditor() {
+    overlay.hidden = true;
+    editingId = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = fName.value.trim();
+    if (!name) { errEl.hidden = false; fName.focus(); return; }
+    var data = {
+      id: editingId,
+      name: name,
+      role: fRole.value.trim(),
+      avatar: fAvatar.value.trim(),
+      hero: fHero.value.trim(),
+      primaryColor: draftPrimary,
+      ctaColor: draftCta,
+      contactItem: {
+        phone: fPhone.value.trim(),
+        mobile: fMobile.value.trim(),
+        email: fEmail.value.trim()
+      }
+    };
+    var idx = -1;
+    for (var i = 0; i < state.length; i++) if (state[i].id === editingId) idx = i;
+    if (idx === -1) state.unshift(data); else state[idx] = data;
+    save();
+    resetBtn.hidden = false;
+    render();
+    closeEditor();
+    toast(idx === -1 ? 'Card added' : 'Card saved');
+  });
+
+  delBtn.addEventListener('click', function () {
+    var before = state.length;
+    state = state.filter(function (c) { return c.id !== editingId; });
+    if (state.length !== before) {
+      save();
+      resetBtn.hidden = false;
+      render();
+      toast('Card deleted');
+    }
+    closeEditor();
+  });
+
+  document.getElementById('edClose').addEventListener('click', closeEditor);
+  document.getElementById('cancelBtn').addEventListener('click', closeEditor);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeEditor(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.hidden) closeEditor();
+  });
+  document.getElementById('addBtn').addEventListener('click', function () { openEditor(null); });
+  resetBtn.addEventListener('click', function () {
+    state = clone(DEFAULTS);
+    try { window.localStorage.removeItem(KEY); } catch (e) {}
+    resetBtn.hidden = true;
+    render();
+    toast('Demo cards restored');
+  });
+
+  if (saved !== null) resetBtn.hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
